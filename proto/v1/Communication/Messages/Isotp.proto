@@ -51,6 +51,14 @@ message IsotpChannel {
   This field is used to set the keep alive functionality for the ISO-TP channel.
    */
   optional KeepAlive keep_alive               = 7;
+  /*
+  This field is used to configure a specific padding (for example, 0x55) that will be used for messages towards to ecu.
+   */
+  optional uint32 custom_padding_to_ecu		  = 8;
+  /*
+  This field is used to configure a specific padding (for example, 0xAA) that the ecu will use
+   */
+  optional uint32 custom_padding_from_ecu	  = 9;
 }
 
 /*
@@ -61,8 +69,8 @@ enum Padding {
   PADDING_ENABLED               = 1;
   PADDING_DETECTION             = 2;
   PADDING_DISABLED              = 3;
-  PADDING_SET_FROM_ECU          = 4;
-  PADDING_SET_TOWARDS_ECU       = 5;
+  PADDING_SET_FROM_ECU          = 4 [deprecated = true];
+  PADDING_SET_TOWARDS_ECU       = 5 [deprecated = true];
 }
 
 enum KeepAlive {
